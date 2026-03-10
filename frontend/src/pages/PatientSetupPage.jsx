@@ -61,11 +61,18 @@ export default function PatientSetupPage() {
             <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] bg-red-400/10 rounded-full blur-[120px] mix-blend-multiply animate-[pulse_10s_ease-in-out_infinite]"></div>
           </>
         )}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[100vw] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.8)_0%,transparent_100%)] pointer-events-none"></div>
+        {/* Background Image Overlay */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <img
+            src="/medical_bg.png"
+            alt="Medical background"
+            className={`w-full h-full object-cover transition-all duration-1000 ${isEmergencyMode ? 'blur-md opacity-40 mix-blend-multiply sepia hue-rotate-[-30deg] saturate-200' : 'blur-md opacity-[0.15]'}`}
+          />
+        </div>
 
         <div className={`backdrop-blur-xl w-full max-w-xl rounded-[2rem] overflow-hidden border relative z-10 transform duration-500 transition-all ${isEmergencyMode
-            ? 'bg-rose-50/90 shadow-[0_20px_70px_-15px_rgba(225,29,72,0.3)] border-red-200 ring-2 ring-red-500/20'
-            : 'bg-white/80 shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)] border-white/50 hover:shadow-[0_20px_70px_-15px_rgba(37,99,235,0.25)]'
+          ? 'bg-rose-50/90 shadow-[0_20px_70px_-15px_rgba(225,29,72,0.3)] border-red-200 ring-2 ring-red-500/20'
+          : 'bg-white/80 shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)] border-white/50 hover:shadow-[0_20px_70px_-15px_rgba(37,99,235,0.25)]'
           }`}>
 
           {/* Top Decorative Bar */}
@@ -77,8 +84,8 @@ export default function PatientSetupPage() {
             <button
               onClick={() => setIsEmergencyMode(!isEmergencyMode)}
               className={`group flex items-center gap-2 text-white px-4 py-2 rounded-full font-bold transition-all duration-300 hover:-translate-y-0.5 ${isEmergencyMode
-                  ? 'bg-slate-700 hover:bg-slate-800 shadow-md'
-                  : 'bg-gradient-to-r from-rose-500 to-red-600 shadow-[0_4px_15px_-3px_rgba(225,29,72,0.4)] hover:shadow-[0_6px_20px_-3px_rgba(225,29,72,0.6)]'
+                ? 'bg-slate-700 hover:bg-slate-800 shadow-md'
+                : 'bg-gradient-to-r from-rose-500 to-red-600 shadow-[0_4px_15px_-3px_rgba(225,29,72,0.4)] hover:shadow-[0_6px_20px_-3px_rgba(225,29,72,0.6)]'
                 }`}
             >
               <Zap size={16} className={!isEmergencyMode ? "animate-[pulse_1.5s_ease-in-out_infinite]" : ""} />
@@ -113,8 +120,8 @@ export default function PatientSetupPage() {
             {/* Input Card */}
             <div
               className={`rounded-2xl p-6 shadow-sm border transition-all duration-300 relative overflow-hidden ${isEmergencyMode
-                  ? 'bg-red-50/50 border-red-200 hover:border-red-300 hover:shadow-md'
-                  : `bg-white ${error ? 'border-red-200 bg-red-50/30' : 'border-slate-100 hover:border-blue-100 hover:shadow-md'}`
+                ? 'bg-red-50/50 border-red-200 hover:border-red-300 hover:shadow-md'
+                : `bg-white ${error ? 'border-red-200 bg-red-50/30' : 'border-slate-100 hover:border-blue-100 hover:shadow-md'}`
                 }`}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
@@ -183,8 +190,8 @@ export default function PatientSetupPage() {
               <button
                 onClick={handleGenerate}
                 className={`group relative w-full flex items-center justify-center gap-2 text-white font-bold text-[0.95rem] py-4 px-6 rounded-xl transform hover:-translate-y-0.5 transition-all duration-300 overflow-hidden ${isEmergencyMode
-                    ? 'bg-gradient-to-r from-red-600 to-rose-500 shadow-[0_8px_20px_-6px_rgba(225,29,72,0.4)] hover:shadow-[0_12px_25px_-8px_rgba(225,29,72,0.5)]'
-                    : 'bg-gradient-to-r from-medical-blue to-blue-600 shadow-[0_8px_20px_-6px_rgba(37,99,235,0.4)] hover:shadow-[0_12px_25px_-8px_rgba(37,99,235,0.5)]'
+                  ? 'bg-gradient-to-r from-red-600 to-rose-500 shadow-[0_8px_20px_-6px_rgba(225,29,72,0.4)] hover:shadow-[0_12px_25px_-8px_rgba(225,29,72,0.5)]'
+                  : 'bg-gradient-to-r from-medical-blue to-blue-600 shadow-[0_8px_20px_-6px_rgba(37,99,235,0.4)] hover:shadow-[0_12px_25px_-8px_rgba(37,99,235,0.5)]'
                   }`}
               >
                 {/* Shine effect on button */}
